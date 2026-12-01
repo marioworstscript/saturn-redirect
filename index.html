@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Saturn — Invite the Main Bot</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:24px 18px;background:#000;color:#f8f5ff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#stars{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:.2;box-shadow:0 0 7px 1px #b98cff;animation:twinkle var(--t) ease-in-out var(--d) infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.6)}}
+.wrap{position:relative;width:min(100%,490px)}
+.topline{margin-bottom:17px;text-align:center;color:#c9b8e4;font-size:10px;font-weight:750;letter-spacing:.22em;text-transform:uppercase}
+main{position:relative;overflow:hidden;padding:38px 26px 28px;text-align:center;border:1px solid #684b91;border-radius:26px;background:rgba(8,7,13,.9);box-shadow:0 0 35px #6d3cb522,0 25px 80px #000;backdrop-filter:blur(8px)}
+main:before{content:"";position:absolute;top:0;left:18%;right:18%;height:1px;background:linear-gradient(90deg,transparent,#dfc4ff,transparent)}
+.planet{width:105px;height:105px;margin:0 auto 20px;display:grid;place-items:center;font-size:65px;filter:drop-shadow(0 0 15px #a875ff88)}
+.eyebrow{margin:0 0 10px;color:#d4b8ff;font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+h1{margin:0;font-size:clamp(21px,5vw,26px);letter-spacing:-.04em}
+.intro{max-width:360px;margin:15px auto 24px;color:#b7afc7;font-size:14px;line-height:1.7}
+.step{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:13px 15px;text-align:left;border:1px solid #b791ff2b;border-radius:14px;background:#ffffff09}
+.check{width:29px;height:29px;flex:0 0 29px;display:grid;place-items:center;border-radius:50%;background:#9668e533;color:#e4d3ff;font-weight:900}
+.step strong{display:block;font-size:13px}.step small{display:block;margin-top:3px;color:#a99bbd;font-size:11px}
+a{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;min-height:68px;padding:19px 20px;border:1px solid #e0ccff55;border-radius:14px;color:#fff;text-decoration:none;font-size:18px;font-weight:800;background:linear-gradient(105deg,#7140c4,#9657df 58%,#ad69ed);box-shadow:0 8px 28px #844bd240;transition:.18s}
+a:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.fine{margin:16px 0 0;color:#887e99;font-size:10px;line-height:1.65}
+footer{margin-top:18px;color:#777080;text-align:center;font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.star{animation:none;opacity:.65}a{transition:none}}
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+<div class="wrap">
+<div class="topline">✦ &nbsp; Welcome to Saturn &nbsp; ✦</div>
+<main>
+<div class="planet" aria-hidden="true">🪐</div>
+<p class="eyebrow">Saturn · Server setup</p>
+<h1>Secondary bot has been invited.</h1>
+<p class="intro">The secondary bot is now in your server. Continue by inviting the main bot.</p>
+<div class="step"><div class="check" aria-hidden="true">✓</div><div><strong>Secondary bot invited</strong><small>One more step to complete the setup.</small></div></div>
+<a id="invite" href="#">Invite the main bot <span aria-hidden="true">→</span></a>
+<p class="fine">Discord will ask you to choose a server and confirm the invitation. You must have permission to manage that server.</p>
+</main>
+<footer>Saturn · Built for your server</footer>
+</div>
+<script>
+const field=document.getElementById("stars");
+for(let i=0;i<110;i++){
+ const s=document.createElement("i");s.className="star";
+ s.style.left=Math.random()*100+"%";s.style.top=Math.random()*100+"%";
+ s.style.setProperty("--s",(1+Math.random()*2)+"px");
+ s.style.setProperty("--t",(2+Math.random()*4)+"s");
+ s.style.setProperty("--d",(-Math.random()*5)+"s");field.appendChild(s);
+}
+// Bot order: secondary first, main bot second.
+const SECONDARY_BOT_CLIENT_ID="1575811836895567882";
+const MAIN_BOT_CLIENT_ID="1577279320685019257";
+const button=document.getElementById("invite");
+if(/^\d{17,20}$/.test(MAIN_BOT_CLIENT_ID)){
+ const u=new URL("https://discord.com/oauth2/authorize");
+ u.searchParams.set("client_id",MAIN_BOT_CLIENT_ID);
+ u.searchParams.set("scope","bot");u.searchParams.set("permissions","8");
+ const guild=new URLSearchParams(location.search).get("guild_id");
+ if(guild&&/^\d{17,20}$/.test(guild))u.searchParams.set("guild_id",guild);
+ button.href=u.toString();
+}else{
+ button.addEventListener("click",e=>{e.preventDefault();alert("The main bot's Client ID has not been configured yet.");});
+}
+</script>
+</body>
+</html>
